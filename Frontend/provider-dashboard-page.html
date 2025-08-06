@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Proveedor - EquipLink</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo-container"><div class="logo-icon">🩺</div><h1 class="site-title">EquipLink</h1></div>
+        <nav class="main-nav">
+            <button id="nav-catalog" class="nav-button"><i class="fas fa-th-large"></i><span>Catálogo</span></button>
+            <button id="nav-auth" class="nav-button hidden"><i class="fas fa-sign-in-alt"></i><span>Iniciar Sesión / Registrar</span></button>
+            <button id="nav-admin-dashboard" class="nav-button hidden"><i class="fas fa-cog"></i><span>Panel Admin</span></button>
+            <button id="nav-provider-dashboard" class="nav-button active"><i class="fas fa-store"></i><span>Panel Proveedor</span></button>
+            <button id="nav-client-dashboard" class="nav-button hidden"><i class="fas fa-user"></i><span>Panel Cliente</span></button>
+            <button id="nav-logout" class="nav-button"><i class="fas fa-sign-out-alt"></i><span>Cerrar Sesión</span></button>
+        </nav>
+    </header>
+    <main>
+        <div id="loading-spinner" class="spinner hidden"></div>
+        <div id="error-message" class="error-container hidden"></div>
+
+        <section id="provider-dashboard-page" class="page hidden">
+            <div class="page-header">
+                <h2><i class="fas fa-store"></i> Panel de Proveedor</h2>
+                <p>Gestiona tus equipos y empresa</p>
+            </div>
+            
+            <div class="dashboard-tabs">
+                <button class="tab-button active" data-tab="provider-equipment">
+                    <i class="fas fa-boxes"></i> Mis Equipos
+                </button>
+                <button class="tab-button" data-tab="provider-company">
+                    <i class="fas fa-building"></i> Mi Empresa
+                </button>
+            </div>
+
+            <div id="provider-equipment-tab" class="tab-content">
+                <div class="tab-header">
+                    <h3>Mis Equipos</h3>
+                    <button id="add-equipment-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Añadir Nuevo Equipo
+                    </button>
+                </div>
+                <div id="my-equipment-list" class="equipment-grid"></div>
+            </div>
+
+            <div id="provider-company-tab" class="tab-content hidden">
+                <div class="tab-header">
+                    <h3>Información de mi Empresa</h3>
+                </div>
+                <div id="company-details-view" class="company-details">
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <label>Nombre:</label>
+                            <span id="view-company-name"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Email:</label>
+                            <span id="view-company-email"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Teléfono:</label>
+                            <span id="view-company-phone"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Dirección:</label>
+                            <span id="view-company-address"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Sitio Web:</label>
+                            <span id="view-company-website"></span>
+                        </div>
+                    </div>
+                    <div class="brands-section">
+                        <h4><i class="fas fa-tags"></i> Marcas asociadas</h4>
+                        <div id="company-brands-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="provider-dashboard-page" class="page hidden">
+            <div class="page-header"><h2><i class="fas fa-store"></i> Panel de Proveedor</h2><p>Gestiona tus equipos y empresa</p></div>
+            <div class="dashboard-tabs"><button class="tab-button active" data-tab="provider-equipment"><i class="fas fa-boxes"></i> Mis Equipos</button><button class="tab-button" data-tab="provider-company"><i class="fas fa-building"></i> Mi Empresa</button></div>
+            <div id="provider-equipment-tab" class="tab-content"><div class="tab-header"><h3>Mis Equipos</h3><button id="add-equipment-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Añadir Nuevo Equipo</button></div><div id="my-equipment-list" class="equipment-grid"><!-- Script cargará aquí los equipos del proveedor --></div></div>
+            <div id="provider-company-tab" class="tab-content hidden"><div class="tab-header"><h3>Información de mi Empresa</h3></div><div id="company-details-view" class="company-details"><div class="detail-grid"><div class="detail-item"><label>Nombre:</label><span id="view-company-name"></span></div><div class="detail-item"><label>Email:</label><span id="view-company-email"></span></div><div class="detail-item"><label>Teléfono:</label><span id="view-company-phone"></span></div><div class="detail-item"><label>Dirección:</label><span id="view-company-address"></span></div><div class="detail-item"><label>Sitio Web:</label><span id="view-company-website"></span></div></div><div class="brands-section"><h4><i class="fas fa-tags"></i> Marcas asociadas</h4><div id="company-brands-list"></div></div></div></div>
+        </section>
+    </main>
+
+    <div id="equipment-modal" class="modal hidden"><div class="modal-content"><div class="modal-header"><h3 id="equipment-modal-title"></h3><span class="close-button">&times;</span></div><form id="equipment-form"><input type="hidden" id="equipment-id"><div class="form-group"><label for="equipment-name">Nombre</label><input type="text" id="equipment-name" required></div><div class="form-group"><label for="equipment-description">Descripción</label><textarea id="equipment-description" rows="3"></textarea></div><div class="form-group"><label for="equipment-price">Precio</label><input type="number" id="equipment-price" step="0.01" required></div><div class="form-group"><label for="equipment-url-image">URL de Imagen</label><input type="url" id="equipment-url-image" placeholder="https://ejemplo.com/imagen.jpg"></div><div class="form-group"><label for="equipment-type-id">Tipo</label><select id="equipment-type-id" required></select></div><div class="form-group"><label for="equipment-state-id">Estado</label><select id="equipment-state-id" required></select></div><div class="form-group"><label for="equipment-brand-id">Marca</label><select id="equipment-brand-id" required></select></div><button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Guardar Equipo</button></form></div></div>
+    
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section"><h3><i class="fas fa-heartbeat"></i> EquipLink</h3><p>Marketplace de equipos médicos. Soluciones para hospitales, clínicas y profesionales de la salud.</p><div class="social-links"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin"></i></a></div></div>
+            <div class="footer-section"><h4><i class="fas fa-phone"></i> Contacto</h4><p><i class="fas fa-envelope"></i> contacto@equiplink.com</p><p><i class="fas fa-phone"></i> +52 55 1234 5678</p><p><i class="fas fa-map-marker-alt"></i> México, CDMX</p></div>
+            <div class="footer-section"><h4><i class="fas fa-link"></i> Enlaces</h4><ul><li><a href="#catalog-page"><i class="fas fa-th-large"></i> Catálogo</a></li><li><a href="#auth-page"><i class="fas fa-sign-in-alt"></i> Acceso</a></li><li><a href="#"><i class="fas fa-question-circle"></i> Ayuda</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2025 EquipLink. Todos los derechos reservados.</p></div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

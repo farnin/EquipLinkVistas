@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Cliente - EquipLink</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo-container"><div class="logo-icon">🩺</div><h1 class="site-title">EquipLink</h1></div>
+        <nav class="main-nav">
+            <button id="nav-catalog" class="nav-button"><i class="fas fa-th-large"></i><span>Catálogo</span></button>
+            <button id="nav-auth" class="nav-button hidden"><i class="fas fa-sign-in-alt"></i><span>Iniciar Sesión / Registrar</span></button>
+            <button id="nav-admin-dashboard" class="nav-button hidden"><i class="fas fa-cog"></i><span>Panel Admin</span></button>
+            <button id="nav-provider-dashboard" class="nav-button hidden"><i class="fas fa-store"></i><span>Panel Proveedor</span></button>
+            <button id="nav-client-dashboard" class="nav-button active"><i class="fas fa-user"></i><span>Panel Cliente</span></button>
+            <button id="nav-logout" class="nav-button"><i class="fas fa-sign-out-alt"></i><span>Cerrar Sesión</span></button>
+        </nav>
+    </header>
+    <main>
+        <div id="loading-spinner" class="spinner hidden"></div>
+        <div id="error-message" class="error-container hidden"></div>
+
+        <section id="client-dashboard-page" class="page hidden">
+            <div class="page-header"><h2><i class="fas fa-user"></i> Panel de Cliente</h2><p>Gestiona tus favoritos y reseñas</p></div>
+            <div class="dashboard-tabs"><button class="tab-button active" data-tab="client-favorites"><i class="fas fa-heart"></i> Mis Favoritos</button><button class="tab-button" data-tab="client-reviews"><i class="fas fa-star"></i> Mis Reseñas</button></div>
+            <div id="client-favorites-tab" class="tab-content"><div class="tab-header"><h3>Mis Equipos Favoritos</h3></div><div id="my-favorites-list" class="equipment-grid"><!-- Script cargará aquí los equipos favoritos --></div></div>
+            <div id="client-reviews-tab" class="tab-content hidden"><div class="tab-header"><h3>Mis Reseñas</h3></div><div id="my-reviews-list" class="reviews-list"><!-- Script cargará aquí las reseñas del cliente --></div></div>
+        </section>
+    </main>
+    
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section"><h3><i class="fas fa-heartbeat"></i> EquipLink</h3><p>Marketplace de equipos médicos. Soluciones para hospitales, clínicas y profesionales de la salud.</p><div class="social-links"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin"></i></a></div></div>
+            <div class="footer-section"><h4><i class="fas fa-phone"></i> Contacto</h4><p><i class="fas fa-envelope"></i> contacto@equiplink.com</p><p><i class="fas fa-phone"></i> +52 55 1234 5678</p><p><i class="fas fa-map-marker-alt"></i> México, CDMX</p></div>
+            <div class="footer-section"><h4><i class="fas fa-link"></i> Enlaces</h4><ul><li><a href="#catalog-page"><i class="fas fa-th-large"></i> Catálogo</a></li><li><a href="#auth-page"><i class="fas fa-sign-in-alt"></i> Acceso</a></li><li><a href="#"><i class="fas fa-question-circle"></i> Ayuda</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2025 EquipLink. Todos los derechos reservados.</p></div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
